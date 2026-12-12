@@ -19,6 +19,9 @@ mercados=embed('mercados.html').replace('<script src="vendor/echarts-6.0.0.min.j
 html=html.replace('<script src="app.js" defer></script>','<script>window.MERCADOS_SRCDOC='+json.dumps(mercados).replace('</','<\\/')+';</script><script src="app.js" defer></script>',1)
 aereo=embed('aereo.html').replace('<script src="vendor/echarts-6.0.0.min.js"></script>','<script>'+(ROOT/'site/vendor/echarts-6.0.0.min.js').read_text().replace('</','<\\/')+'</script>')
 html=html.replace('<script src="app.js" defer></script>','<script>window.AEREO_SRCDOC='+json.dumps(aereo).replace('</','<\\/')+';</script><script src="app.js" defer></script>',1)
+# Turismo premium: premium.html con su modelo de cifras incorporado.
+premium=embed('premium.html').replace('<script src="vendor/echarts-6.0.0.min.js"></script>','<script>'+(ROOT/'site/vendor/echarts-6.0.0.min.js').read_text().replace('</','<\\/')+'</script>').replace('<script src="premium-model.js"></script>','<script>'+(ROOT/'site/premium-model.js').read_text().replace('</','<\\/')+'</script>')
+html=html.replace('<script src="app.js" defer></script>','<script>window.PREMIUM_SRCDOC='+json.dumps(premium).replace('</','<\\/')+';</script><script src="app.js" defer></script>',1)
 html=html.replace('<script src="app.js" defer></script>','<script>window.ALOJ_SRCDOC='+json.dumps(aloj).replace('</','<\\/')+';</script><script src="app.js" defer></script>',1)
 html=html.replace('<script src="app.js" defer></script>','<script>'+(ROOT/'site/app.js').read_text()+'</script>')
 html=html.replace('</body>', '<!-- Apache ECharts 6.0.0: Apache License 2.0. Copyright The Apache Software Foundation. -->\n</body>')

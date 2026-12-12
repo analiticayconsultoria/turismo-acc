@@ -19,7 +19,7 @@
  </div>
 </div></header>
 
-<div class="bar"><div class="in"><p class="intro">Cruza el padrón de alojamiento, la Encuesta de Ocupación Hotelera, los vuelos y el turismo interno. Elegí un tipo de alojamiento y un año, o tocá cualquier gráfico: el resto se acomoda.</p></div><div class="in" id="cats" role="group" aria-label="Tipo de alojamiento"></div></div>
+<div class="bar"><div class="in"><p class="intro">Cruza el padrón de alojamiento, la Encuesta de Ocupación Hotelera, los vuelos y el turismo interno. Elegí un tipo de alojamiento y un año, o tocá un gráfico para filtrar. La franja «Estás viendo» muestra siempre qué filtros están puestos y los quita con un toque.</p></div><div class="in" id="cats" role="group" aria-label="Tipo de alojamiento"></div><div class="in sel" id="sel" aria-live="polite"></div></div>
 
 <main class="in">
  <section aria-labelledby="t-k" style="margin-bottom:18px"><h2 id="t-k" class="sr"></h2><div class="kpis" id="kpis"></div><div class="focus" id="focus" hidden></div></section>
@@ -195,10 +195,18 @@ const dim=id=>S.cat&&S.cat!==id?.25:1;
 // Clic en el área de un gráfico de años: elige el año más cercano al cursor.
 function yearClick(c,ys){c.getZr().off('click');c.getZr().on('click',e=>{const pt=[e.offsetX,e.offsetY];if(!c.containPixel('grid',pt))return;const i=Math.round(c.convertFromPixel({xAxisIndex:0},pt[0]));const y=ys[i];if(YEARS.includes(y)&&y!==S.y)set({y});});}
 
+// Franja «Estás viendo»: deja a la vista todos los filtros cruzados puestos y los quita de una vez.
+function selBar(){
+ const parts=[`<b>${S.cat?esc(C().name):'Todos los alojamientos'}</b>`,`<b>${S.y}</b>`];
+ if(S.loc!=='Córdoba')parts.push(`<b>${esc(D.eoh.scope_meta[S.loc]?.label||S.loc)}</b> <span>(solo en «Destinos»)</span>`);
+ const custom=S.cat||S.y!==DEFY||S.loc!=='Córdoba';
+ $('sel').innerHTML='<span class="bar-l">Estás viendo</span>'+parts.join('<i class="dot" aria-hidden="true">·</i>')+(custom?'<button class="clear" data-clear="1">Quitar filtros</button>':'<span class="sel-n">Sin filtros: provincia de Córdoba, último año</span>');
+}
 function render(){
  save();
  $('years').innerHTML=YEARS.slice(-6).map(y=>`<button class="ychip" data-y="${y}" aria-pressed="${y===S.y}">${y}</button>`).join('');
  $('cats').innerHTML='<span class="bar-l">Tipo de alojamiento</span>'+`<button class="cat" data-cat="" aria-pressed="${!S.cat}">Todos</button>`+CATS.map(c=>`<button class="cat" data-cat="${c.id}" aria-pressed="${S.cat===c.id}"><i style="background:${c.color}"></i>${esc(c.name)}</button>`).join('')+'<span class="hint">Los tipos y los años también se eligen tocando los gráficos</span>'+(EMBED?`<div class="ychips" role="group" aria-label="Año analizado">${YEARS.slice(-6).map(y=>`<button class="ychip" data-y="${y}" aria-pressed="${y===S.y}">${y}</button>`).join('')}</div>`:'');
+ selBar();
  findings();kpis();mapChart();calChart();gapChart();trendChart();regChart();locChart();destChart();ctxChart();airMixChart();airSeasChart();airYoyChart();origChart();evyChart();capChart();
 }
 
@@ -499,6 +507,7 @@ function capChart(){
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.clear){set({cat:null,y:DEFY,loc:'Córdoba'});return;}
  if(b.dataset.y){set({y:+b.dataset.y});return;}
  if('cat' in b.dataset){set({cat:b.dataset.cat||null});return;}
  if(b.dataset.q){set({q:b.dataset.q});return;}

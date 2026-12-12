@@ -2,7 +2,20 @@
 
 Tablero de la Agencia Competitividad Córdoba con **28 archivos estadísticos oficiales, el padrón de alojamiento (PUNA) 2021, seis informes municipales y un calendario de 70 eventos (4 con fuente oficial y 66 tomados del calendario de trabajo, sin fuente confirmada)**, gráficos Apache ECharts 6.0.0 y comparaciones integradas en cada sección.
 
-El menú tiene **cinco secciones**: Hotelería (oferta, demanda, ocupación, estacionalidad y eventos), Conectividad aérea, Mercados internacionales, Turismo interno (que cierra con la calidad turística del SACT) y Fuentes y metodología.
+El menú tiene **seis secciones**: Turismo premium (página de inicio), Hotelería (oferta, demanda, ocupación, estacionalidad y eventos), Conectividad aérea, Mercados internacionales, Turismo interno (que cierra con la calidad turística del SACT) y Fuentes y metodología.
+
+## Turismo premium (12 de diciembre de 2026)
+
+Página de inicio del tablero (`site/premium.html`), escrita como relato y sin filtros. Responde, en orden: **cuánto hay** (establecimientos y plazas de hoteles 4 y 5 estrellas por provincia, PUNA 2021), **dónde está** (localidades de Córdoba), **cuánto se llena** (ocupación en plazas por categoría, EOH, mismos meses de los dos últimos años), **cuándo** (estacionalidad: mes pico ÷ mes valle de 4-5 estrellas frente a 1-2 estrellas), **cómo viene** (ocupación anual de 4-5 estrellas, Córdoba frente a Argentina; el año en curso se marca como parcial), **la capital** (ocupación de 4 y 5 estrellas de los informes municipales por trimestre) y **quién llega del exterior** (turistas extranjeros de la ETI y pasajeros internacionales de ANAC en índice 2019 = 100, y gasto diario por paso de entrada). Cierra con una lectura marcada como interpretación.
+
+- Todas las cifras y frases las calcula `site/premium-model.js` a partir de `dashboard.json`, `puna.json` y `hotel.json`; nada está escrito a mano, así que se actualizan con los datos.
+- `tests/test_premium.cjs` recalcula cada cifra por separado desde las filas originales y, para la base del 3 de noviembre de 2026, compara contra los valores revisados.
+- El gasto diario es gasto total en dólares ÷ pernoctaciones de los últimos cuatro trimestres de la ETI (turistas no residentes, receptivo).
+- Los enlaces anteriores a este cambio (sin solapa guardada) siguen abriendo en Hotelería.
+
+### Filtros cruzados del panorama de Hotelería
+
+Tocar un gráfico filtra el resto (tipo de alojamiento, año o destino). Una franja **«Estás viendo»**, fija bajo la barra de tipos, muestra siempre la selección vigente; el destino solo afecta al bloque «Destinos» y así lo indica. **Quitar filtros** vuelve a todos los alojamientos, la provincia y el último año.
 
 ## Reorganización por relato (11 de noviembre de 2026)
 

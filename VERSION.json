@@ -1,7 +1,7 @@
 {
   "package": "turismo-acc",
-  "package_date": "2026-11-16",
-  "source_commit": "8c80efe310d32058bbafa9c95d798bc16313b94f",
+  "package_date": "2026-12-12",
+  "source_commit": "rama turismo-premium-relato",
   "dashboard_matches_previous_html": false,
   "publish_directory": "site",
   "official_resources": 28,
@@ -10,6 +10,6 @@
   "verified_events": 4,
   "data_refreshed_for_this_package": false,
   "supply_snapshot_year": 2021,
-  "previous_package_date": "2026-11-11",
-  "changes": "Panoramas interactivos por sección (demanda.html, aereo.html, mercados.html, interno.html); análisis anterior disponible como «Análisis detallado»."
+  "previous_package_date": "2026-11-16",
+  "changes": "Página de turismo premium como inicio (premium.html, premium-model.js, tests/test_premium.cjs); franja «Estás viendo» con «Quitar filtros» en el panorama de Hotelería."
 }

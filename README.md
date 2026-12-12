@@ -1,6 +1,8 @@
 # Turismo Córdoba · Paquete para GitHub y Vercel
 
-Versión del 16 de noviembre de 2026. Mismos datos que la entrega del 11 de noviembre: 28 recursos estadísticos oficiales, el padrón de alojamiento (PUNA, foto 2021), seis informes municipales y 70 eventos en el calendario (4 con fuente oficial y 66 tomados del calendario de trabajo, sin fuente confirmada). Cinco secciones: Hotelería, Conectividad aérea, Mercados internacionales, Turismo interno y Fuentes y metodología.
+Versión del 12 de diciembre de 2026 (rama `turismo-premium-relato`, en revisión). Mismos datos que la entrega del 11 de noviembre: 28 recursos estadísticos oficiales, el padrón de alojamiento (PUNA, foto 2021), seis informes municipales y 70 eventos en el calendario (4 con fuente oficial y 66 tomados del calendario de trabajo, sin fuente confirmada). Seis secciones: Turismo premium, Hotelería, Conectividad aérea, Mercados internacionales, Turismo interno y Fuentes y metodología.
+
+**Novedad del 12 de diciembre: página de turismo premium.** El tablero abre ahora en **Turismo premium** (`site/premium.html`): una página que cuenta, en siete capítulos, cuánta oferta de hoteles de 4 y 5 estrellas tiene Córdoba, dónde está, cuánto se ocupa frente al resto, en qué meses, cómo viene, qué pasa en la capital y quién llega del exterior. Cada cifra y cada frase se calculan de las bases ya cargadas (`site/premium-model.js`) y una prueba (`tests/test_premium.cjs`) las recalcula por separado desde las filas originales. En el panorama de Hotelería, una franja «Estás viendo» deja a la vista los filtros cruzados puestos (tipo, año y destino) y los quita con un solo botón. Los enlaces guardados antes de este cambio siguen abriendo en Hotelería.
 
 **Novedad de esta versión: panoramas interactivos.** Cada sección de datos abre en un **Panorama**: una página descriptiva con lecturas analíticas que cruzan fuentes (se recalculan con cada selección) y gráficos que se filtran entre sí tocándolos, casi sin menús. El análisis anterior, con sus filtros, sigue disponible en cada sección como **Análisis detallado** (en Hotelería, en las solapas Oferta, Demanda, Ocupación, Estacionalidad y Eventos). Incluye Apache ECharts 6.0.0. La copia autónoma de `offline/` está regenerada con esta versión e incluye los cuatro panoramas.
 
@@ -36,7 +38,8 @@ Para publicar esta carga no hacen falta una base de datos, variables de entorno 
 
 **Panoramas** (vista inicial de cada sección):
 
-- Hotelería abre en «Panorama por tipo»: elegir un tipo de alojamiento en la barra o tocando el mapa de categorías, el calendario o la brecha; cambiar el año; tocar un destino con ● en «Qué tipo de alojamiento tiene cada destino» y ver su demanda. Las lecturas de la Radiografía deben cambiar con el año.
+- Turismo premium abre por defecto: revisar que cada cifra coincida con la sección de origen (los enlaces «Ver en Hotelería» y «Ver en Mercados internacionales» llevan a ellas).
+- Hotelería abre en «Panorama por tipo»: elegir un tipo de alojamiento en la barra o tocando el mapa de categorías, el calendario o la brecha; cambiar el año; tocar un destino con ● en «Qué tipo de alojamiento tiene cada destino» y ver su demanda. La franja «Estás viendo» debe mostrar cada filtro puesto, y «Quitar filtros» debe volver a la provincia y al último año. Las lecturas de la Radiografía deben cambiar con el año.
 - Conectividad aérea abre en «Panorama»: cambiar Todo / Cabotaje / Internacional, tocar una aerolínea (filtra la red) y una ruta (abre su detalle); quitar los filtros con la × de cada ficha. El año en curso se analiza contra los mismos meses del año anterior.
 - Mercados internacionales abre en «Panorama»: cambiar entre extranjeros que entran y residentes que salen, tocar un mercado para ver su evolución y un año en cualquier gráfico.
 - Turismo interno abre en «Panorama»: tocar una región del ranking para compararla con Córdoba.
@@ -65,6 +68,7 @@ Si aparece la versión anterior, revisar el commit del despliegue y la salida `s
 |---|---|
 | `site/` | Sitio publicable: HTML, estilos, JavaScript, datos JSON/JS y CSV, ECharts y su licencia |
 | `config/` | Enlaces a las fuentes, transcripciones municipales verificadas, calendario de eventos y base del padrón de alojamiento (PUNA) |
+| `site/premium.html`, `site/premium-model.js` | Página de turismo premium (hoteles de 4 y 5 estrellas) y el modelo que calcula sus cifras y textos |
 | `site/demanda.html`, `site/aereo.html`, `site/mercados.html`, `site/interno.html` | Panoramas de Hotelería (por tipo de alojamiento), Conectividad aérea, Mercados internacionales y Turismo interno. El tablero los incrusta y les pasa sus datos; también se pueden abrir solos |
 | `site/panorama.css` | Estilos compartidos de los panoramas |
 | `scripts/` | Actualización, compilación de datos hoteleros y del padrón de alojamiento (`build_puna_data.py`) y creación del HTML autónomo |

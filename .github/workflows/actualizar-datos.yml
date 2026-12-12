@@ -30,5 +30,6 @@ jobs:
           node --check site/model.js
           node --check site/hotel.js
           node --check site/hotel-model.js
+          node --check site/premium-model.js
       - name: Pruebas de JavaScript y smoke de la interfaz (jsdom)
         run: npm ci && npm test

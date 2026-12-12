@@ -9,7 +9,9 @@ let failures=0;
 const ok=(name,fn)=>{try{fn();console.log('PASS',name);}catch(e){failures++;console.log('FAIL',name,'\n  ',e.message);}};
 
 // prepare(data): permite modificar DASHBOARD_DATA antes de cargar el tablero (p. ej., un IPC sintético).
-function open(hash='',prepare){
+// Sin hash el tablero abre en Turismo premium; las pruebas históricas parten de Hotelería.
+const HOTEL='#vista='+encodeURIComponent(JSON.stringify({tab:'demand',v:'2'}));
+function open(hash=HOTEL,prepare){
   const errors=[],scrolled=[],vc=new VirtualConsole();
   vc.on('error',(...a)=>errors.push(a.map(String).join(' ')));
   vc.on('jsdomError',e=>errors.push('jsdomError: '+e.message));
@@ -429,10 +431,10 @@ ok('31 · hash viejo de Mercados internacionales → esquema nuevo',()=>{
 // ---- Navegación, Turismo interno y Fuentes y metodología ----
 const view=(v,prepare)=>open('#vista='+encodeURIComponent(JSON.stringify(v)),prepare);
 
-// 32 · La navegación tiene 5 secciones.
-ok('32 · navegación con 5 secciones',()=>{
-  const p=open(),tabs=p.$$('#navigation .nav-item').map(b=>b.dataset.tab);console.log('     ',tabs.join(' / '));
-  assert.deepEqual(tabs,['demand','air','international','internal','sources']);assert.equal(p.$('#page-title').textContent,'Hotelería');
+// 32 · La navegación tiene 6 secciones y abre en Turismo premium.
+ok('32 · navegación con 6 secciones, Turismo premium primero',()=>{
+  const p=open(''),tabs=p.$$('#navigation .nav-item').map(b=>b.dataset.tab);console.log('     ',tabs.join(' / '));
+  assert.deepEqual(tabs,['premium','demand','air','international','internal','sources']);assert.equal(p.$('#page-title').textContent,'Turismo premium');
   assert.deepEqual(p.errors,[]);
 });
 
@@ -627,6 +629,26 @@ ok('Turismo interno · panorama por defecto',()=>{
   assert.equal(p.$('#interno-frame').getAttribute('src'),'interno.html');assert.ok(p.$('.context-line').hidden);
   p.click(p.$('[data-set="internalMode"][data-value="detail"]'));assert.ok(p.$('#dashboard .panel'),'análisis detallado');
   assert.deepEqual(p.errors,[]);
+});
+
+// Turismo premium: página de relato incrustada, sin filtros ni franja de filtros activos.
+ok('Turismo premium · abre por defecto, sin filtros',()=>{
+  const p=open('');
+  assert.equal(p.errorBox(),'');assert.equal(p.$('.nav-item.active').dataset.tab,'premium');
+  assert.equal(p.$('#premium-frame').getAttribute('src'),'premium.html');assert.equal(p.$('#filters').innerHTML,'');assert.ok(p.$('.context-line').hidden);
+  assert.deepEqual(p.errors,[]);
+});
+// Un enlace viejo sin «tab» (antes Hotelería era la portada) sigue abriendo Hotelería.
+ok('Turismo premium · enlace viejo sin tab abre Hotelería',()=>{
+  const p=open('#vista='+encodeURIComponent(JSON.stringify({hotelTab:'supply',v:'2'})));
+  assert.equal(p.$('.nav-item.active').dataset.tab,'demand');assert.equal(p.errorBox(),'');
+  const saved=JSON.parse(new p.w.URLSearchParams(p.w.location.hash.slice(1)).get('vista'));assert.equal(saved.tab,'demand');
+});
+// El enlace «Ver … →» de la página premium cambia de sección.
+ok('Turismo premium · navegación desde el marco',()=>{
+  const p=open('');const f=p.$('#premium-frame');
+  p.w.dispatchEvent(new p.w.MessageEvent('message',{data:{src:'premium',type:'nav',tab:'international'},source:f.contentWindow}));
+  assert.equal(p.$('.nav-item.active').dataset.tab,'international');assert.equal(p.errorBox(),'');
 });
 
 process.exit(failures?1:0);

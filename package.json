@@ -3,7 +3,7 @@
   "private": true,
   "description": "Pruebas de JavaScript del tablero de inteligencia turística de Córdoba.",
   "scripts": {
-    "test": "node tests/test_model.cjs && node tests/test_hotel.cjs && node tests/test_puna.cjs && node tests/smoke.cjs"
+    "test": "node tests/test_model.cjs && node tests/test_hotel.cjs && node tests/test_puna.cjs && node tests/test_premium.cjs && node tests/smoke.cjs"
   },
   "devDependencies": {
     "jsdom": "30.1.3"

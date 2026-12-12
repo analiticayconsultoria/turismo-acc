@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turismo premium en Córdoba</title>
+<meta name="description" content="Hoteles de 4 y 5 estrellas en Córdoba: cuánta oferta hay, dónde está, cuánto se ocupa, cómo viene y quién llega del exterior.">
+<script>try{if(window.parent!==window)document.documentElement.classList.add('embed');}catch(_){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panorama.css">
+<style>
+/* Relato: un capítulo por idea, con la cifra clave al costado del gráfico. */
+.story-lead{font-size:16px;line-height:1.6;color:var(--ink-2);max-width:880px;margin:0 0 18px}
+.story-lead b{color:var(--ink)}
+.chap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:26px;align-items:start;margin-bottom:18px}
+.chap .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:13px;margin-bottom:10px}
+.chap h2{font-size:21px}
+.chap .desc{font-size:14.5px}
+.fig{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fig strong{display:block;font-size:30px;letter-spacing:-.6px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fig span{display:block;font-size:12.5px;color:var(--ink-2)}
+.fig+.fig{margin-top:10px}
+.chap .chart{margin-top:0}
+.more{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+.reading{background:var(--navy);color:#e6eef2;border-radius:var(--r);padding:24px 26px;margin-bottom:18px}
+.reading .q{color:#6fd3c4}
+.reading h2{color:#fff}
+.reading ol{margin:12px 0 0;padding-left:20px;display:grid;gap:8px;max-width:900px}
+.reading li{font-size:14.5px;line-height:1.55}
+.reading b{color:#fff}
+.reading .note{margin:14px 0 0;font-size:12px;color:#a9c3cf}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.twin h3{margin:0 0 2px;font-size:13px;font-weight:600;color:var(--ink-2)}
+@media(max-width:1080px){.chap,.twin{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inteligencia turística</a> / Turismo premium</nav>
+ <div class="hero">
+  <div><p class="eyebrow">Turismo premium · hoteles de 4 y 5 estrellas</p><h1 id="h1"></h1>
+  <p class="hero-sub" id="hero-sub"></p></div>
+ </div>
+</div></header>
+
+<main class="in">
+ <p class="story-lead intro-embed" id="lead"></p>
+ <section aria-labelledby="t-k" style="margin-bottom:18px"><h2 id="t-k" class="sr">Cifras clave del turismo premium</h2><div class="kpis" id="kpis"></div></section>
+
+ <section class="card chap" id="ch1" aria-labelledby="t1">
+  <div><span class="num">1</span><p class="q">Cuánto hay</p><h2 id="t1"></h2><p class="desc" id="d1"></p><div id="f1"></div><a class="more" href="index.html" data-go="demand">Ver la oferta completa en Hotelería →</a></div>
+  <div><div class="chart" id="c1" role="img" aria-label="Hoteles de 4 y 5 estrellas por provincia"></div>
+  <div class="foot"><span>Padrón Único Nacional de Alojamiento (PUNA) · Turismo de la Nación · foto 2021, último padrón disponible</span></div></div>
+ </section>
+
+ <section class="card chap" id="ch2" aria-labelledby="t2">
+  <div><span class="num">2</span><p class="q">Dónde está</p><h2 id="t2"></h2><p class="desc" id="d2"></p><div id="f2"></div></div>
+  <div><div class="chart" id="c2" role="img" aria-label="Plazas de 4 y 5 estrellas por localidad de Córdoba"></div>
+  <div class="foot"><span>PUNA · foto 2021 · plazas en hoteles de 4 y 5 estrellas por localidad</span></div></div>
+ </section>
+
+ <section class="card chap" id="ch3" aria-labelledby="t3">
+  <div><span class="num">3</span><p class="q">Cuánto se llena</p><h2 id="t3"></h2><p class="desc" id="d3"></p><div id="f3"></div><a class="more" href="index.html" data-go="demand">Ver la ocupación por tipo en Hotelería →</a></div>
+  <div><div class="chart" id="c3" role="img" aria-label="Ocupación de plazas por categoría en Córdoba"></div>
+  <div class="foot"><span>Encuesta de Ocupación Hotelera (EOH) · INDEC · ocupación de plazas, promedio simple de los meses</span></div></div>
+ </section>
+
+ <section class="card chap" id="ch4" aria-labelledby="t4">
+  <div><span class="num">4</span><p class="q">Cuándo</p><h2 id="t4"></h2><p class="desc" id="d4"></p><div id="f4"></div></div>
+  <div><div class="chart" id="c4" role="img" aria-label="Ocupación mes a mes de 4 y 5 estrellas frente a 1 y 2 estrellas"></div>
+  <div class="foot"><span>EOH · INDEC · ocupación de plazas por mes</span></div></div>
+ </section>
+
+ <section class="card chap" id="ch5" aria-labelledby="t5">
+  <div><span class="num">5</span><p class="q">Cómo viene</p><h2 id="t5"></h2><p class="desc" id="d5"></p><div id="f5"></div></div>
+  <div><div class="chart" id="c5" role="img" aria-label="Ocupación anual de 4 y 5 estrellas, Córdoba y Argentina"></div>
+  <div class="foot" id="foot5"></div></div>
+ </section>
+
+ <section class="card chap" id="ch6" aria-labelledby="t6">
+  <div><span class="num">6</span><p class="q">La capital</p><h2 id="t6"></h2><p class="desc" id="d6"></p><div id="f6"></div></div>
+  <div><div class="chart" id="c6" role="img" aria-label="Ocupación de hoteles de 4 y 5 estrellas en la ciudad de Córdoba por trimestre"></div>
+  <div class="foot"><span>Observatorio Turístico · Municipalidad de Córdoba · reportes trimestrales · fuente distinta de la EOH, no se suman ni se comparan punto a punto</span></div></div>
+ </section>
+
+ <section class="card chap" id="ch7" aria-labelledby="t7">
+  <div><span class="num">7</span><p class="q">Quién llega del exterior</p><h2 id="t7"></h2><p class="desc" id="d7"></p><div id="f7"></div><a class="more" href="index.html" data-go="international">Ver mercados y gasto en Mercados internacionales →</a></div>
+  <div class="twin">
+   <div><h3>Llegadas desde el exterior al aeropuerto de Córdoba · 2019 = 100</h3><div class="chart s" id="c7a" role="img" aria-label="Pasajeros internacionales y turistas extranjeros, índice 2019 igual a 100"></div></div>
+   <div><h3 id="h7b"></h3><div class="chart s" id="c7b" role="img" aria-label="Gasto diario por turista extranjero según aeropuerto"></div></div>
+   <div class="foot" style="grid-column:1/-1"><span>ANAC · pasajeros internacionales que llegan al aeropuerto de Córdoba</span><span>INDEC · Encuesta de Turismo Internacional (ETI): turistas no residentes que entran por cada aeropuerto, gasto en dólares corrientes</span></div>
+  </div>
+ </section>
+
+ <section class="reading" aria-labelledby="t8">
+  <p class="q">Qué nos dice</p><h2 id="t8">Una lectura de los datos</h2>
+  <ol id="read"></ol>
+  <p class="note">Esta es una interpretación de las cifras de arriba, no un dato adicional. Fuentes: PUNA, EOH y ETI (INDEC), ANAC, Municipalidad de Córdoba. Sin dato no es cero: los faltantes no se imputan.</p>
+ </section>
+</main>
+<footer class="in">Fuentes: Turismo de la Nación (PUNA), INDEC (EOH, ETI), ANAC, Municipalidad de Córdoba. Los meses recientes son provisorios. <span class="back">· <a href="index.html">Volver al tablero completo</a></span></footer>
+
+<script src="vendor/echarts-6.0.0.min.js"></script>
+<script>(function(){var p=null;try{if(window.parent!==window&&window.parent.DASHBOARD_DATA&&window.parent.PUNA_DATA)p=window.parent;}catch(_){}
+if(p){window.DASHBOARD_DATA=p.DASHBOARD_DATA;window.PUNA_DATA=p.PUNA_DATA;window.HOTEL_DATA=p.HOTEL_DATA;}
+else document.write('<script src="data/dashboard.js"><\/script><script src="data/puna.js"><\/script><script src="data/hotel.js"><\/script>');})();</script>
+<script src="premium-model.js"></script>
+<script>
+(function(){
+'use strict';
+const D=window.DASHBOARD_DATA,P=window.PUNA_DATA,H=window.HOTEL_DATA;
+const M=window.PremiumModel.compute(D,P,H);
+window.PREMIUM=M;
+const $=id=>document.getElementById(id);
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EMBED=document.documentElement.classList.contains('embed');
+const post=msg=>{try{window.parent.postMessage({src:'premium',...msg},'*');}catch(_){}};
+const ok=v=>typeof v==='number'&&isFinite(v);
+const nf=(x,d=0)=>ok(x)?x.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}):'sin dato';
+const pp=(x,d=1)=>ok(x)?(x>0?'+':x<0?'−':'')+nf(Math.abs(x),d)+' pp':'sin dato';
+const pct=(x,d=1)=>ok(x)?(x>0?'+':x<0?'−':'')+nf(Math.abs(x),d)+' %':'sin dato';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MS=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const ORD=['','1°','2°','3°','4°','5°','6°','7°','8°','9°','10°'];
+// Colores: los de las categorías del tablero; el premium siempre violeta.
+const VIO='#6250d6',BLUE='#2a78d6',ORANGE='#eb6834',TEAL='#00897b',GREY='#9fb3bf',INK='#14293a';
+const T={confine:true,backgroundColor:'#fff',borderColor:'#e1e8ed',padding:[8,12],textStyle:{color:INK,fontSize:12},extraCssText:'box-shadow:0 6px 20px rgba(16,44,65,.12);border-radius:10px'};
+const AX={axisLine:{lineStyle:{color:'#d5dee4'}},axisTick:{show:false},axisLabel:{color:'#6f8592',fontSize:11},splitLine:{lineStyle:{color:'#eef2f5'}}};
+const base={animation:!REDUCED,animationDuration:300,textStyle:{fontFamily:'Inter, system-ui, sans-serif'}};
+const charts=[];const mk=id=>{const c=echarts.init($(id),null,{renderer:'canvas'});charts.push(c);return c;};
+const fig=(v,l)=>`<div class="fig"><strong>${v}</strong><span>${l}</span></div>`;
+
+const S=M.supply,O=M.occ,X=M.intl,C=M.capital;
+const y=O.fullYear,yp=O.partialYear,mp=O.partialMonths; // último año completo, año en curso, meses del año en curso
+const rangeTxt=`enero a ${MONTHS[mp-1]}`;
+
+// ---------- Encabezado y cifras clave
+$('h1').textContent='Pocos hoteles de alta gama, que se llenan más que el resto y todo el año';
+$('hero-sub').textContent=`Córdoba tiene ${S.cba.est} hoteles de 4 y 5 estrellas. Son una parte chica de la oferta, pero son los que más se ocupan, no dependen del verano y en ${yp} se acercaron al promedio del país. El desafío está en quién llega del exterior.`;
+$('lead').innerHTML=$('hero-sub').innerHTML;
+const K=[
+ ['Hoteles de 4 y 5 estrellas',nf(S.cba.est),`${ORD[S.rankEst]} del país en cantidad · ${nf(S.cba.pl)} plazas · padrón 2021`],
+ ['Parte de las plazas de la provincia',nf(S.cbaShare,1)+' %',`en el país, ${nf(S.arShare,1)} %`],
+ [`Ocupación de plazas · ${rangeTxt} ${yp}`,nf(O.ytd.c45,1)+' %',`<span class="${O.ytd.c45-O.ytdPrev.c45>=0?'pos':'neg'}">${pp(O.ytd.c45-O.ytdPrev.c45)}</span> frente a ${yp-1} · país ${nf(O.ytdAr,1)} %`],
+ [`Gasto por día del turista extranjero · ${X.year}`,'USD '+nf(X.dailyCba,0),`entró por el aeropuerto de Córdoba · Mendoza: USD ${nf(X.dailyMza,0)}`]
+];
+$('kpis').innerHTML=K.map(([l,v,s])=>`<div class="kpi" style="--kc:${VIO}"><span>${l}</span><strong>${v}</strong><small>${s}</small></div>`).join('');
+
+// ---------- 1. Cuánto hay
+$('t1').textContent=`Córdoba es la ${ORD[S.rankEst].replace('°','ª')} provincia con más hoteles de 4 y 5 estrellas, pero son una parte chica de su oferta`;
+$('d1').innerHTML=`Hay <b>${S.cba.est} hoteles</b> de 4 y 5 estrellas, detrás de ${S.top.slice(0,S.rankEst-1).map(r=>esc(r.name)).join(' y ')}. Por plazas Córdoba queda ${ORD[S.rankPl]}. En la provincia, esas plazas son el <b>${nf(S.cbaShare,1)} %</b> del alojamiento; en el país, el ${nf(S.arShare,1)} %.`;
+$('f1').innerHTML=fig(nf(S.cba.pl),`plazas en hoteles de 4 y 5 estrellas · ${nf(S.cba.hab)} habitaciones`);
+(function(){const rows=S.top.slice(0,8).reverse();const c=mk('c1');c.setOption({...base,grid:{left:150,right:48,top:8,bottom:24},
+ tooltip:{...T,trigger:'item',formatter:p=>{const r=rows[p.dataIndex];return `<b>${esc(r.name)}</b><br>${nf(r.est)} hoteles de 4 y 5 estrellas<br>${nf(r.pl)} plazas`;}},
+ xAxis:{type:'value',...AX,axisLabel:{show:false},splitLine:{show:false}},yAxis:{type:'category',data:rows.map(r=>r.name),...AX,axisLabel:{color:INK,fontSize:12}},
+ series:[{type:'bar',barWidth:16,data:rows.map(r=>({value:r.est,itemStyle:{color:r.name==='Córdoba'?VIO:'#cfd8f0',borderRadius:[0,4,4,0]}})),label:{show:true,position:'right',color:INK,fontSize:12,formatter:p=>nf(p.value)}}]});})();
+
+// ---------- 2. Dónde está
+const L=S.locs,two=L.slice(0,2),twoShare=two.reduce((a,b)=>a+b.pl,0)/S.cba.pl*100;
+$('t2').textContent=`${two.map(l=>l.name).join(' y ')} concentran ${nf(twoShare,0)} de cada 100 plazas premium`;
+$('d2').innerHTML=`${esc(two[0].name)} tiene ${two[0].est} hoteles y <b>${nf(two[0].pl)} plazas</b> (${nf(two[0].pl/S.cba.pl*100,1)} %); ${esc(two[1].name)}, ${two[1].est} hoteles y ${nf(two[1].pl)} plazas (${nf(two[1].pl/S.cba.pl*100,1)} %). El resto se reparte en ${L.length-2} localidades, ninguna con más de ${Math.max(...L.slice(2).map(l=>l.est))} hoteles.`;
+$('f2').innerHTML=fig(nf(twoShare,1)+' %',`de las plazas de 4 y 5 estrellas está en ${two.map(l=>l.name).join(' y ')}`);
+(function(){const rows=L.slice(0,8).reverse();const c=mk('c2');c.setOption({...base,grid:{left:130,right:70,top:8,bottom:24},
+ tooltip:{...T,trigger:'item',formatter:p=>{const r=rows[p.dataIndex];return `<b>${esc(r.name)}</b><br>${nf(r.est)} hoteles · ${nf(r.pl)} plazas (${nf(r.pl/S.cba.pl*100,1)} %)`;}},
+ xAxis:{type:'value',...AX,axisLabel:{show:false},splitLine:{show:false}},yAxis:{type:'category',data:rows.map(r=>r.name),...AX,axisLabel:{color:INK,fontSize:12}},
+ series:[{type:'bar',barWidth:16,data:rows.map((r,i)=>({value:r.pl,itemStyle:{color:i>=rows.length-2?VIO:'#cdc6f2',borderRadius:[0,4,4,0]}})),label:{show:true,position:'right',color:INK,fontSize:12,formatter:p=>nf(p.value)}}]});})();
+
+// ---------- 3. Cuánto se llena
+const CAT=[['c12','1 y 2 estrellas',BLUE],['c3','3 estrellas, boutique y apart',ORANGE],['c45','4 y 5 estrellas',VIO],['para','Parahoteles',TEAL]];
+const rk=CAT.map(([k,n])=>[n,O.ytd[k]]).sort((a,b)=>b[1]-a[1]);
+const leaderYtd=rk[0][0]==='4 y 5 estrellas';
+$('t3').textContent=O.full.c45>=Math.max(O.full.c12,O.full.c3,O.full.para)?'Lo que menos abunda es lo que más se llena':'4 y 5 estrellas, entre las categorías más ocupadas';
+$('d3').innerHTML=`En ${y}, 4 y 5 estrellas tuvo la mayor ocupación de plazas de la provincia: <b>${nf(O.full.c45,1)} %</b>, contra ${nf(O.full.c12,1)} % de 1 y 2 estrellas. Entre enero y ${MONTHS[mp-1]} de ${yp} subió a <b>${nf(O.ytd.c45,1)} %</b>${leaderYtd?' y sigue primera':`, ${rk.findIndex(r=>r[0]==='4 y 5 estrellas')+1}ª detrás de ${esc(rk[0][0].toLowerCase())} (${nf(rk[0][1],1)} %)`}.`;
+$('f3').innerHTML=fig(pp(O.ytd.c45-O.ytdPrev.c45),`variación de la ocupación de 4 y 5 estrellas, ${rangeTxt} de ${yp} frente al mismo período de ${yp-1}`);
+(function(){const c=mk('c3');c.setOption({...base,legend:{top:0,left:0,icon:'roundRect',itemWidth:10,itemHeight:10,textStyle:{color:'#46606f',fontSize:12}},grid:{left:44,right:16,top:36,bottom:56},
+ tooltip:{...T,trigger:'axis',axisPointer:{type:'shadow'},valueFormatter:v=>nf(v,1)+' %'},
+ xAxis:{type:'category',data:CAT.map(c=>c[1]),...AX,axisLabel:{color:INK,fontSize:11.5,interval:0,width:110,overflow:'break'}},
+ yAxis:{type:'value',...AX,axisLabel:{...AX.axisLabel,formatter:'{value} %'},min:0},
+ series:[{name:`${rangeTxt} ${yp-1}`.replace(/^./,s=>s.toUpperCase()),type:'bar',barGap:'12%',barWidth:22,data:CAT.map(([k,,col])=>({value:+O.ytdPrev[k].toFixed(1),itemStyle:{color:k==='c45'?'#b9b0ee':'#d5dee4',borderRadius:[4,4,0,0]}}))},
+  {name:`${rangeTxt} ${yp}`.replace(/^./,s=>s.toUpperCase()),type:'bar',barWidth:22,data:CAT.map(([k,,col])=>({value:+O.ytd[k].toFixed(1),itemStyle:{color:k==='c45'?VIO:'#8fa3b0',borderRadius:[4,4,0,0]}})),label:{show:true,position:'top',color:INK,fontSize:11,formatter:p=>nf(p.value,1)}}]});})();
+
+// ---------- 4. Cuándo
+const pv45=O.season.c45,pv12=O.season.c12;
+$('t4').textContent='La demanda premium no depende del verano';
+$('d4').innerHTML=`En ${y}, el mejor mes de 4 y 5 estrellas (${MONTHS[pv45.hi]}, ${nf(pv45.hiV,0)} %) tuvo <b>${nf(pv45.ratio,2)} veces</b> la ocupación del peor (${MONTHS[pv45.lo]}, ${nf(pv45.loV,0)} %). En 1 y 2 estrellas esa distancia es de ${nf(pv12.ratio,1)} veces: van de ${nf(pv12.hiV,0)} % en ${MONTHS[pv12.hi]} a ${nf(pv12.loV,0)} % en ${MONTHS[pv12.lo]}. Una ocupación tan pareja sugiere viajes de trabajo, congresos y eventos, más que vacaciones.`;
+$('f4').innerHTML=fig(nf(pv45.ratio,2)+' veces',`mes pico sobre mes valle en 4 y 5 estrellas, ${y} · ${nf(pv12.ratio,1)} veces en 1 y 2 estrellas`);
+(function(){const c=mk('c4');const s=(name,data,col)=>({name,type:'line',data,symbol:'circle',symbolSize:7,lineStyle:{width:2.4,color:col},itemStyle:{color:col,borderColor:'#fff',borderWidth:1.5},endLabel:{show:true,formatter:name,color:INK,fontSize:12,fontWeight:600}});
+ c.setOption({...base,grid:{left:44,right:120,top:16,bottom:28},tooltip:{...T,trigger:'axis',valueFormatter:v=>nf(v,0)+' %'},
+ xAxis:{type:'category',data:MS,boundaryGap:false,...AX},yAxis:{type:'value',...AX,min:0,axisLabel:{...AX.axisLabel,formatter:'{value} %'}},
+ series:[s('4 y 5 ★',O.monthly.c45,VIO),s('1 y 2 ★',O.monthly.c12,BLUE)]});})();
+
+// ---------- 5. Cómo viene
+const tr=O.trend,last=tr.at(-1);
+$('t5').textContent=Math.abs(O.ytd.c45-O.ytdAr)<Math.abs(O.full.c45-O.fullAr)?`En ${yp}, la ocupación premium se acercó al promedio del país`:`En ${yp}, la ocupación premium sigue debajo del país`;
+$('d5').innerHTML=`En ${y}, 4 y 5 estrellas de Córdoba ocupó ${nf(O.full.c45,1)} % y el país ${nf(O.fullAr,1)} %: <b>${pp(O.full.c45-O.fullAr)}</b>. Entre enero y ${MONTHS[mp-1]} de ${yp} la distancia es de <b>${pp(O.ytd.c45-O.ytdAr)}</b> (${nf(O.ytd.c45,1)} % contra ${nf(O.ytdAr,1)} %). ${O.bestMonth?.since?`${MONTHS[O.bestMonth.m].replace(/^./,s=>s.toUpperCase())} de ${yp} marcó ${nf(O.bestMonth.v,0)} %, el valor más alto desde ${MONTHS[+O.bestMonth.since.slice(5)-1]} de ${O.bestMonth.since.slice(0,4)}.`:''}`;
+$('f5').innerHTML=fig(pp(O.ytd.c45-O.ytdAr),`distancia con el país en 4 y 5 estrellas, ${rangeTxt} de ${yp} · en ${y}: ${pp(O.full.c45-O.fullAr)}`);
+$('foot5').innerHTML=`<span>EOH · INDEC · promedio simple de los 12 meses; ${yp}: promedio de ${rangeTxt}</span><span>2020 sin año completo publicado (pandemia)</span>`;
+(function(){const c=mk('c5');const cats=tr.map(r=>r.partial?r.year+'*':String(r.year));
+ const s=(name,key,col,dash)=>({name,type:'line',data:tr.map(r=>ok(r[key])?+r[key].toFixed(1):null),connectNulls:false,symbol:'circle',symbolSize:7,lineStyle:{width:2.4,color:col,type:dash?'dashed':'solid'},itemStyle:{color:col,borderColor:'#fff',borderWidth:1.5},endLabel:{show:true,formatter:name,color:INK,fontSize:12,fontWeight:600}});
+ c.setOption({...base,grid:{left:44,right:110,top:16,bottom:28},tooltip:{...T,trigger:'axis',valueFormatter:v=>ok(v)?nf(v,1)+' %':'sin dato',formatter:ps=>{const r=tr[ps[0].dataIndex];return `<b>${r.year}${r.partial?' · '+rangeTxt:''}</b><br>`+ps.map(p=>`${p.marker}${p.seriesName}: ${ok(p.value)?nf(p.value,1)+' %':'sin dato'}`).join('<br>');}},
+ xAxis:{type:'category',data:cats,boundaryGap:false,...AX},yAxis:{type:'value',...AX,min:20,axisLabel:{...AX.axisLabel,formatter:'{value} %'}},
+ series:[s('Córdoba','cba',VIO,false),s('Argentina','ar',GREY,true)]});})();
+
+// ---------- 6. La capital
+const cq=C.quarters,cl=cq.at(-1),cy=cq.find(q=>q.year===cl.year-1&&q.quarter===cl.quarter);
+$('t6').textContent=cl.s4>cl.s5?'En la ciudad, el 4 estrellas se llena y el 5 estrellas no':'En la ciudad, el 5 estrellas se llena más que el 4 estrellas';
+$('d6').innerHTML=`En el ${cl.quarter}° trimestre de ${cl.year}, los hoteles 4 estrellas de la ciudad de Córdoba ocuparon <b>${nf(cl.s4,1)} %</b> y los 5 estrellas, <b>${nf(cl.s5,1)} %</b>; el promedio de la ciudad fue ${nf(cl.total,1)} %. ${cy?`Un año antes: ${nf(cy.s4,1)} % y ${nf(cy.s5,1)} %.`:''} En los ${cq.length} trimestres publicados el 5 estrellas quedó ${cq.every(q=>q.s5<q.total)?'siempre debajo del promedio de la ciudad':'por momentos debajo del promedio de la ciudad'}.`;
+$('f6').innerHTML=fig(nf(cl.s4-cl.s5,1)+' puntos',`de distancia entre 4 y 5 estrellas en la ciudad, ${cl.quarter}° trimestre ${cl.year}`);
+(function(){const c=mk('c6');const cats=cq.map(q=>q.quarter+'T '+String(q.year).slice(2));
+ const s=(name,key,col,dash)=>({name,type:'line',data:cq.map(q=>q[key]),symbol:'circle',symbolSize:7,lineStyle:{width:dash?1.6:2.4,color:col,type:dash?'dashed':'solid'},itemStyle:{color:col,borderColor:'#fff',borderWidth:1.5},endLabel:{show:true,formatter:name,color:INK,fontSize:12,fontWeight:600}});
+ c.setOption({...base,grid:{left:44,right:120,top:16,bottom:28},tooltip:{...T,trigger:'axis',valueFormatter:v=>nf(v,1)+' %'},
+ xAxis:{type:'category',data:cats,boundaryGap:false,...AX},yAxis:{type:'value',...AX,min:0,axisLabel:{...AX.axisLabel,formatter:'{value} %'}},
+ series:[s('4 estrellas','s4',VIO,false),s('5 estrellas','s5','#a497e6',false),s('Promedio ciudad','total',GREY,true)]});})();
+
+// ---------- 7. Quién llega del exterior
+$('t7').textContent='Llegan más vuelos del exterior, pero el turista extranjero gasta poco por día';
+$('d7').innerHTML=`En ${X.year}, los pasajeros internacionales que aterrizaron en Córdoba crecieron <b>${nf(X.airChg,0)} %</b> y los turistas extranjeros que entraron por el aeropuerto, ${nf(X.etiChg,1)} % (${nf(X.eti)} turistas, ${pct(X.eti19Chg,1)} frente a 2019). ${nf(X.vfrShare,0)} de cada 100 vinieron a visitar familia o amigos y ${nf(X.leisureShare,0)} de vacaciones. Gastaron <b>USD ${nf(X.dailyCba,0)} por día</b>, contra USD ${nf(X.dailyMza,0)} de quienes entraron por Mendoza y USD ${nf(X.dailyBa,0)} por Ezeiza y Aeroparque.`;
+$('f7').innerHTML=fig(nf(X.dailyMza/X.dailyCba,1)+' veces','gasta por día el turista que entra por Mendoza frente al que entra por Córdoba')+fig(nf(X.vfrShare,1)+' %',`de los turistas extranjeros de ${X.year} vino a visitar familia o amigos`);
+$('h7b').textContent=`Gasto por día del turista extranjero · ${X.year} · USD`;
+(function(){const c=mk('c7a');const ys=X.index.map(r=>String(r.year));
+ const s=(name,key,col)=>({name,type:'line',data:X.index.map(r=>ok(r[key])?Math.round(r[key]):null),symbol:'circle',symbolSize:7,lineStyle:{width:2.4,color:col},itemStyle:{color:col,borderColor:'#fff',borderWidth:1.5}});
+ c.setOption({...base,legend:{top:0,left:0,icon:'roundRect',itemWidth:10,itemHeight:10,textStyle:{color:'#46606f',fontSize:12}},grid:{left:40,right:16,top:34,bottom:26},tooltip:{...T,trigger:'axis',valueFormatter:v=>ok(v)?nf(v,0):'sin dato'},
+ xAxis:{type:'category',data:ys,...AX},yAxis:{type:'value',...AX},
+ series:[{...s('Pasajeros internacionales','air',ORANGE),markLine:{silent:true,symbol:'none',label:{show:false},lineStyle:{color:'#c3ced6',type:'dashed'},data:[{yAxis:100}]}},s('Turistas extranjeros','eti',VIO)]});})();
+(function(){const rows=X.daily;const c=mk('c7b');c.setOption({...base,grid:{left:150,right:56,top:8,bottom:24},
+ tooltip:{...T,trigger:'item',formatter:p=>`<b>${esc(rows[p.dataIndex].name)}</b><br>USD ${nf(p.value,1)} por día · ${nf(rows[p.dataIndex].stay,1)} noches en promedio`},
+ xAxis:{type:'value',...AX,axisLabel:{show:false},splitLine:{show:false}},yAxis:{type:'category',data:rows.map(r=>r.name),...AX,axisLabel:{color:INK,fontSize:12}},
+ series:[{type:'bar',barWidth:16,data:rows.map(r=>({value:+r.daily.toFixed(1),itemStyle:{color:r.cba?VIO:'#cfd8f0',borderRadius:[0,4,4,0]}})),label:{show:true,position:'right',color:INK,fontSize:12,formatter:p=>'USD '+nf(p.value,0)}}]});})();
+
+// ---------- 8. Lectura
+$('read').innerHTML=[
+ `<b>Hay lugar para más oferta premium.</b> Solo ${nf(S.cbaShare,1)} % de las plazas de la provincia son de 4 y 5 estrellas (${nf(S.arShare,1)} % en el país) y son las que más se ocupan.`,
+ `<b>La demanda premium es de todo el año.</b> Su ocupación casi no cambia entre meses, lo que apunta a trabajo, congresos y eventos, concentrados en la capital y Carlos Paz.`,
+ `<b>El 4 estrellas funciona; el 5 estrellas tiene capacidad libre.</b> En la ciudad, el 5 estrellas quedó por debajo del promedio en ${cq.filter(q=>q.s5<q.total).length} de ${cq.length} trimestres.`,
+ `<b>La oportunidad está en el visitante del exterior de mayor gasto.</b> Hay más vuelos, pero la mitad de los turistas extranjeros viene a ver familia o amigos y gasta USD ${nf(X.dailyCba,0)} por día, contra USD ${nf(X.dailyMza,0)} de quien entra por Mendoza.`
+].map(t=>`<li>${t}</li>`).join('');
+
+// ---------- Navegación hacia el análisis completo (dentro del tablero la hace la página que lo contiene)
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{if(!EMBED)return;e.preventDefault();post({type:'nav',tab:a.dataset.go});}));
+if(!EMBED)document.querySelectorAll('[data-go]').forEach(a=>{a.href='index.html#'+new URLSearchParams({vista:JSON.stringify({tab:a.dataset.go,v:'2'})});});
+// Altura del marco
+const sendH=()=>{if(EMBED)post({type:'height',h:document.documentElement.scrollHeight});};
+window.addEventListener('resize',()=>{charts.forEach(c=>c.resize());sendH();});
+if(typeof ResizeObserver!=='undefined')new ResizeObserver(sendH).observe(document.body);
+sendH();
+})();
+</script>
+</body>
+</html>
