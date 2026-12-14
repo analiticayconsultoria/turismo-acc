@@ -631,7 +631,7 @@ ok('Turismo interno · panorama por defecto',()=>{
   assert.deepEqual(p.errors,[]);
 });
 
-// Turismo premium: página de relato incrustada, sin filtros ni franja de filtros activos.
+// Turismo premium: tablero comparado incrustado; su único control vive dentro de la página.
 ok('Turismo premium · abre por defecto, sin filtros',()=>{
   const p=open('');
   assert.equal(p.errorBox(),'');assert.equal(p.$('.nav-item.active').dataset.tab,'premium');

@@ -1,7 +1,7 @@
 {
   "package": "turismo-acc",
-  "package_date": "2026-12-12",
-  "source_commit": "rama turismo-premium-relato",
+  "package_date": "2026-12-14",
+  "source_commit": "rama turismo-premium-tablero",
   "dashboard_matches_previous_html": false,
   "publish_directory": "site",
   "official_resources": 28,
@@ -11,5 +11,5 @@
   "data_refreshed_for_this_package": false,
   "supply_snapshot_year": 2021,
   "previous_package_date": "2026-11-16",
-  "changes": "Página de turismo premium como inicio (premium.html, premium-model.js, tests/test_premium.cjs); franja «Estás viendo» con «Quitar filtros» en el panorama de Hotelería."
+  "changes": "Turismo premium rehecho como tablero comparado con un solo control «Comparar con» (premium.html, premium-model.js, tests/test_premium.py); franja «Estás viendo» con «Quitar filtros» en el panorama de Hotelería."
 }

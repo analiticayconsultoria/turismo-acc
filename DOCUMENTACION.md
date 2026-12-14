@@ -4,18 +4,19 @@ Tablero de la Agencia Competitividad Córdoba con **28 archivos estadísticos of
 
 El menú tiene **seis secciones**: Turismo premium (página de inicio), Hotelería (oferta, demanda, ocupación, estacionalidad y eventos), Conectividad aérea, Mercados internacionales, Turismo interno (que cierra con la calidad turística del SACT) y Fuentes y metodología.
 
-## Turismo premium (12 de diciembre de 2026)
+## Turismo premium (14 de diciembre de 2026)
 
-Página de inicio del tablero (`site/premium.html`), escrita como relato y sin filtros. Responde, en orden: **cuánto hay** (establecimientos y plazas de hoteles 4 y 5 estrellas por provincia, PUNA 2021), **dónde está** (localidades de Córdoba), **cuánto se llena** (ocupación en plazas por categoría, EOH, mismos meses de los dos últimos años), **cuándo** (estacionalidad: mes pico ÷ mes valle de 4-5 estrellas frente a 1-2 estrellas), **cómo viene** (ocupación anual de 4-5 estrellas, Córdoba frente a Argentina; el año en curso se marca como parcial), **la capital** (ocupación de 4 y 5 estrellas de los informes municipales por trimestre) y **quién llega del exterior** (turistas extranjeros de la ETI y pasajeros internacionales de ANAC en índice 2019 = 100, y gasto diario por paso de entrada). Cierra con una lectura marcada como interpretación.
+Página de inicio del tablero (`site/premium.html`). Es un tablero comparado, sin frases de conclusión: un solo control, **«Comparar con»**, pone al lado de Córdoba el total del país o una de las otras seis regiones turísticas de la EOH (CABA, provincia de Buenos Aires, Litoral, Norte, Cuyo, Patagonia) y cambia todos los bloques a la vez. La elección queda guardada en el enlace.
 
-- Todas las cifras y frases las calcula `site/premium-model.js` a partir de `dashboard.json`, `puna.json` y `hotel.json`; nada está escrito a mano, así que se actualizan con los datos.
-- `tests/test_premium.cjs` recalcula cada cifra por separado desde las filas originales y, para la base del 3 de noviembre de 2026, compara contra los valores revisados.
-- El gasto diario es gasto total en dólares ÷ pernoctaciones de los últimos cuatro trimestres de la ETI (turistas no residentes, receptivo).
+1. **Qué tiene** (PUNA 2021): hoteles y plazas de 4 y 5 estrellas, su peso en todas las plazas de alojamiento, plazas por hotel, reparto de las plazas de hotel por categoría y localidades de Córdoba.
+2. **Qué ofrece para llegar** (ANAC, 12 meses que terminan tres meses antes del último publicado, porque esos son provisorios): asientos de los vuelos internacionales y de cabotaje que llegan, y ciudades con al menos un vuelo directo por semana (52 o más vuelos de llegada en el año). En cabotaje no se cuentan los vuelos que salen de la misma región.
+3. **Qué le llega y qué le demandan**: ocupación de plazas en 4 y 5 estrellas y en todos los hoteles (EOH, promedio de los últimos 12 meses con dato para todas las regiones), mes más lleno ÷ mes más vacío (último año completo), viajeros, porcentaje del exterior y noches por viajero (EOH); turistas argentinos y gasto por turista en pesos constantes (EVyTH, últimos cuatro trimestres; la provincia de Buenos Aires suma Gran Buenos Aires y resto); turistas del exterior, gasto diario y región de residencia por aeropuerto de entrada (ETI, últimos cuatro trimestres; solo hay dato para Córdoba, Mendoza —que se usa para Cuyo— y Ezeiza y Aeroparque —que se usa para CABA y provincia de Buenos Aires—).
+4. **Cómo está frente a todas las regiones**: seis rankings de las siete regiones, con el total del país como línea de referencia.
+5. **En qué está mejor o peor**: tabla de todos los indicadores con Córdoba, el comparado y la diferencia (puntos porcentuales para porcentajes, variación relativa para el resto). Se marca «mejor» o «peor» solo donde la dirección es clara; los indicadores de tamaño y los que describen la oferta no se califican, y diferencias menores a 1 punto o a 5 % se marcan «parecido».
+
+- Todas las cifras las calcula `site/premium-model.js` a partir de `dashboard.json` y `puna.json`; nada está escrito a mano.
+- `tests/test_premium.py` rehace cada indicador en Python, para Córdoba, el país y las seis regiones, sin usar el modelo, y agrega controles cruzados (las rutas suman lo mismo que el total mensual de ANAC, las regiones suman el país en el padrón, los mercados suman los turistas de cada aeropuerto).
 - Los enlaces anteriores a este cambio (sin solapa guardada) siguen abriendo en Hotelería.
-
-### Filtros cruzados del panorama de Hotelería
-
-Tocar un gráfico filtra el resto (tipo de alojamiento, año o destino). Una franja **«Estás viendo»**, fija bajo la barra de tipos, muestra siempre la selección vigente; el destino solo afecta al bloque «Destinos» y así lo indica. **Quitar filtros** vuelve a todos los alojamientos, la provincia y el último año.
 
 ## Reorganización por relato (11 de noviembre de 2026)
 
